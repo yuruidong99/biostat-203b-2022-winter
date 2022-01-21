@@ -1,6 +1,6 @@
 ---
 title: "Biostat 203B Homework 1"
-author: Yurui Dong
+author: Your Name
 subtitle: Due Jan 21 @ 11:59PM
 output: html_document
 ---
@@ -43,10 +43,7 @@ Please, do **not** put these data files into Git; they are big. Do **not** copy 
     Use Bash commands to answer following questions.
 
 2. Display the contents in the folders `core`, `hosp`, `icu`. Why are these data files distributed as `.csv.gz` files instead of `.csv` (comma separated values) files? Read the page <https://mimic.mit.edu/docs/iv/> to understand what's in each folder.
-**Solution:** Content of folder `core` is 
-```{bash}
-ls -l /mnt/mimiciv/1.0
-```
+
 3. Briefly describe what bash commands `zcat`, `zless`, `zmore`, and `zgrep` do.
 
 4. What's the output of following bash script?
