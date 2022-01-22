@@ -186,7 +186,7 @@ pre code {
 </div>
 <div id="q2.-data-ethics-training" class="section level2">
 <h2>Q2. Data ethics training</h2>
-<p>This exercise (and later in this course) uses the <a href="https://mimic-iv.mit.edu">MIMIC-IV data</a>, a freely accessible critical care database developed by the MIT Lab for Computational Physiology. Follow the instructions at <a href="https://mimic.mit.edu/docs/gettingstarted/" class="uri">https://mimic.mit.edu/docs/gettingstarted/</a> to (1) complete the CITI <code>Data or Specimens Only Research</code> course and (2) obtain the PhysioNet credential for using the MIMIC-IV data. Display the verification links to your completion report and completion certificate here. (Hint: The CITI training takes a couple hours and the PhysioNet credentialing takes a couple days; do not leave it to the last minute.)</p>
+<p>This exercise (and later in this course) uses the <a href="https://mimic-iv.mit.edu">MIMIC-IV data</a>, a freely accessible critical care database developed by the MIT Lab for Computational Physiology. Follow the instructions at <a href="https://mimic.mit.edu/docs/gettingstarted/" class="uri">https://mimic.mit.edu/docs/gettingstarted/</a> to (1) complete the CITI <code>Data or Specimens Only Research</code> course and (2) obtain the PhysioNet credential for using the MIMIC-IV data. Display the verification links to your completion report and completion certificate here. (Hint: The CITI training takes a couple hours and the PhysioNet credentialing takes a couple days; do not leave it to the last minute.) <a href="https://www.citiprogram.org/verify/?kce24533e-bfde-4ffd-aa2d-8194404e8971-46593845" class="uri">https://www.citiprogram.org/verify/?kce24533e-bfde-4ffd-aa2d-8194404e8971-46593845</a> <a href="https://www.citiprogram.org/verify/?w69dec287-795b-408d-a7ec-54d36f1c6967-46593845" class="uri">https://www.citiprogram.org/verify/?w69dec287-795b-408d-a7ec-54d36f1c6967-46593845</a></p>
 </div>
 <div id="q3.-linux-shell-commands" class="section level2">
 <h2>Q3. Linux Shell Commands</h2>
@@ -239,8 +239,8 @@ ls -l /mnt/mimiciv/1.0/icu</code></pre>
 ## -rw-r--r--. 1 root root  352443512 Jan  4 21:52 inputevents.csv.gz
 ## -rw-r--r--. 1 root root   37095672 Jan  4 21:52 outputevents.csv.gz
 ## -rw-r--r--. 1 root root   20567368 Jan  4 21:52 procedureevents.csv.gz</code></pre>
-<p><strong>solution: gz means that the files are compressed, making them easier to download.</strong></p></li>
-<li><p>Briefly describe what bash commands <code>zcat</code>, <code>zless</code>, <code>zmore</code>, and <code>zgrep</code> do. <strong>solution: zcat allows us to view the contents of a compressed file without decompressing it first; zmore allows us to browses a compressed text file screen by screen without decompressing it first; zless works the same way as zmore but having more functionalities such as scrolling upwarxs and downards through the input; zgrep allows us to search out expressions from a compressed file.</strong></p></li>
+<p><strong>Solution: gz means that the files are compressed, making them easier to download.</strong></p></li>
+<li><p>Briefly describe what bash commands <code>zcat</code>, <code>zless</code>, <code>zmore</code>, and <code>zgrep</code> do. <strong>Solution: zcat allows us to view the contents of a compressed file without decompressing it first; zmore allows us to browses a compressed text file screen by screen without decompressing it first; zless works the same way as zmore but having more functionalities such as scrolling upwarxs and downards through the input; zgrep allows us to search out expressions from a compressed file.</strong></p></li>
 <li><p>What’s the output of following bash script?</p>
 <pre class="bash"><code>for datafile in /mnt/mimiciv/1.0/core/*.gz
   do
@@ -315,16 +315,17 @@ zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, &#39;{ print $12 }&#39; |
 <li><p>You and your friend just have finished reading <em>Pride and Prejudice</em> by Jane Austen. Among the four main characters in the book, Elizabeth, Jane, Lydia, and Darcy, your friend thinks that Darcy was the most mentioned. You, however, are certain it was Elizabeth. Obtain the full text of the novel from <a href="http://www.gutenberg.org/cache/epub/42671/pg42671.txt" class="uri">http://www.gutenberg.org/cache/epub/42671/pg42671.txt</a> and save to your local folder.</p>
 <pre class="bash"><code>wget -nc http://www.gutenberg.org/cache/epub/42671/pg42671.txt</code></pre>
 <p>Explain what <code>wget -nc</code> does. Do <strong>not</strong> put this text file <code>pg42671.txt</code> in Git. Complete the following loop to tabulate the number of times each of the four characters is mentioned using Linux commands.</p>
-<pre class="bash"><code>wget -nc http://www.gutenberg.org/cache/epub/42671/pg42671.txt
-for char in Elizabeth Jane Lydia Darcy
+<pre class="bash"><code>for char in Elizabeth Jane Lydia Darcy
 do
   echo $char:
-  # some commands here
-done</code></pre></li>
+  grep -o -i $char pg42671.txt | wc -l
+done</code></pre>
+<p><strong>Solution: wget -nc is used to download file from the given website link, -nc is added to prevent redownloaded file overwriting the old file. </strong></p></li>
 <li><p>What’s the difference between the following two commands?</p>
 <pre class="bash"><code>echo &#39;hello, world&#39; &gt; test1.txt</code></pre>
 <p>and</p>
-<pre class="bash"><code>echo &#39;hello, world&#39; &gt;&gt; test2.txt</code></pre></li>
+<pre class="bash"><code>echo &#39;hello, world&#39; &gt;&gt; test2.txt</code></pre>
+<p><strong>Solution: Using &gt; direct the output from the command to our file, which will overwrite the previous string. Using &gt;&gt; appends the output from the command to our file, which preserves the output from previous command.</strong></p></li>
 <li><p>Using your favorite text editor (e.g., <code>vi</code>), type the following and save the file as <code>middle.sh</code>:</p>
 <pre class="bash"><code>#!/bin/sh
 # Select lines from the middle of a file.
@@ -332,11 +333,116 @@ done</code></pre></li>
 head -n &quot;$2&quot; &quot;$1&quot; | tail -n &quot;$3&quot;</code></pre>
 <p>Using <code>chmod</code> make the file executable by the owner, and run</p>
 <pre class="bash"><code>./middle.sh pg42671.txt 20 5</code></pre>
-<p>Explain the output. Explain the meaning of <code>&quot;$1&quot;</code>, <code>&quot;$2&quot;</code>, and <code>&quot;$3&quot;</code> in this shell script. Why do we need the first line of the shell script?</p></li>
+<p>Explain the output. Explain the meaning of <code>&quot;$1&quot;</code>, <code>&quot;$2&quot;</code>, and <code>&quot;$3&quot;</code> in this shell script. Why do we need the first line of the shell script? <strong>Solution: The output is the name of the author and the editor. </strong></p></li>
 </ol>
 <div id="q5.-more-fun-with-linux" class="section level3">
 <h3>Q5. More fun with Linux</h3>
 <p>Try following commands in Bash and interpret the results: <code>cal</code>, <code>cal 2021</code>, <code>cal 9 1752</code> (anything unusual?), <code>date</code>, <code>hostname</code>, <code>arch</code>, <code>uname -a</code>, <code>uptime</code>, <code>who am i</code>, <code>who</code>, <code>w</code>, <code>id</code>, <code>last | head</code>, <code>echo {con,pre}{sent,fer}{s,ed}</code>, <code>time sleep 5</code>, <code>history | tail</code>.</p>
+<pre><code>```bash
+cal
+cal 2021
+cal 9 1752
+date
+hostname
+arch
+uname -a
+uptime
+whoami
+who
+w
+id
+last | head
+echo {con,pre}{sent,fer}{s,ed}
+time sleep 5 
+history | tail
+```
+
+```
+##     January 2022    
+## Su Mo Tu We Th Fr Sa
+##                    1
+##  2  3  4  5  6  7  8
+##  9 10 11 12 13 14 15
+## 16 17 18 19 20 21 22
+## 23 24 25 26 27 28 29
+## 30 31
+##                                2021                               
+## 
+##        January               February                 March       
+## Su Mo Tu We Th Fr Sa   Su Mo Tu We Th Fr Sa   Su Mo Tu We Th Fr Sa
+##                 1  2       1  2  3  4  5  6       1  2  3  4  5  6
+##  3  4  5  6  7  8  9    7  8  9 10 11 12 13    7  8  9 10 11 12 13
+## 10 11 12 13 14 15 16   14 15 16 17 18 19 20   14 15 16 17 18 19 20
+## 17 18 19 20 21 22 23   21 22 23 24 25 26 27   21 22 23 24 25 26 27
+## 24 25 26 27 28 29 30   28                     28 29 30 31
+## 31
+##         April                   May                   June        
+## Su Mo Tu We Th Fr Sa   Su Mo Tu We Th Fr Sa   Su Mo Tu We Th Fr Sa
+##              1  2  3                      1          1  2  3  4  5
+##  4  5  6  7  8  9 10    2  3  4  5  6  7  8    6  7  8  9 10 11 12
+## 11 12 13 14 15 16 17    9 10 11 12 13 14 15   13 14 15 16 17 18 19
+## 18 19 20 21 22 23 24   16 17 18 19 20 21 22   20 21 22 23 24 25 26
+## 25 26 27 28 29 30      23 24 25 26 27 28 29   27 28 29 30
+##                        30 31
+##         July                  August                September     
+## Su Mo Tu We Th Fr Sa   Su Mo Tu We Th Fr Sa   Su Mo Tu We Th Fr Sa
+##              1  2  3    1  2  3  4  5  6  7             1  2  3  4
+##  4  5  6  7  8  9 10    8  9 10 11 12 13 14    5  6  7  8  9 10 11
+## 11 12 13 14 15 16 17   15 16 17 18 19 20 21   12 13 14 15 16 17 18
+## 18 19 20 21 22 23 24   22 23 24 25 26 27 28   19 20 21 22 23 24 25
+## 25 26 27 28 29 30 31   29 30 31               26 27 28 29 30
+## 
+##        October               November               December      
+## Su Mo Tu We Th Fr Sa   Su Mo Tu We Th Fr Sa   Su Mo Tu We Th Fr Sa
+##                 1  2       1  2  3  4  5  6             1  2  3  4
+##  3  4  5  6  7  8  9    7  8  9 10 11 12 13    5  6  7  8  9 10 11
+## 10 11 12 13 14 15 16   14 15 16 17 18 19 20   12 13 14 15 16 17 18
+## 17 18 19 20 21 22 23   21 22 23 24 25 26 27   19 20 21 22 23 24 25
+## 24 25 26 27 28 29 30   28 29 30               26 27 28 29 30 31
+## 31
+## 
+##    September 1752   
+## Su Mo Tu We Th Fr Sa
+##        1  2 14 15 16
+## 17 18 19 20 21 22 23
+## 24 25 26 27 28 29 30
+## 
+## 
+## 
+## Sat Jan 22 04:53:09 UTC 2022
+## biostat-203b-teaching-server
+## x86_64
+## Linux biostat-203b-teaching-server 3.10.0-1160.49.1.el7.x86_64 #1 SMP Tue Nov 30 15:51:32 UTC 2021 x86_64 x86_64 x86_64 GNU/Linux
+##  04:53:09 up 19 days,  4:26,  4 users,  load average: 0.26, 0.21, 0.26
+## yuruidong99
+## tomokiokuno0528 pts/1        2022-01-11 01:13 (42.166.94.34.bc.googleusercontent.com)
+## tomokiokuno0528 pts/3        2022-01-10 23:43 (42.166.94.34.bc.googleusercontent.com)
+## zixiz    pts/6        2022-01-22 01:13 (s-169-232-191-144.resnet.ucla.edu)
+## maschepps pts/12       2022-01-22 04:14 (74.213.228.243)
+##  04:53:09 up 19 days,  4:26,  4 users,  load average: 0.26, 0.21, 0.26
+## USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT
+## tomokiok pts/1    42.166.94.34.bc. 11Jan22 11days  0.01s  0.01s -bash
+## tomokiok pts/3    42.166.94.34.bc. 10Jan22 11days  1.27s  1.09s ssh -i /home/tomokiokuno0528/.ssh/id_rsa tomokiokuno0528@server.ucla-biostat-203b.com
+## zixiz    pts/6    s-169-232-191-14 01:13    3:38m  0.01s  0.01s -bash
+## maschepp pts/12   74.213.228.243   04:14   38:05   0.03s  0.03s -bash
+## uid=1008(yuruidong99) gid=1010(yuruidong99) groups=1010(yuruidong99) context=system_u:system_r:initrc_t:s0
+## jiahaoti pts/13       104-54-32-28.lig Sat Jan 22 04:27 - 04:44  (00:17)    
+## maschepp pts/12       74.213.228.243   Sat Jan 22 04:14   still logged in   
+## lillyhua pts/15       64.201.127.119   Sat Jan 22 02:48 - 03:40  (00:52)    
+## lillyhua pts/2        64.201.127.119   Sat Jan 22 02:45 - 02:46  (00:00)    
+## lillyhua pts/14       64.201.127.119   Sat Jan 22 01:59 - 02:02  (00:02)    
+## zixiz    pts/6        s-169-232-191-14 Sat Jan 22 01:13   still logged in   
+## zixiz    pts/24       s-169-232-191-14 Sat Jan 22 00:51 - 00:58  (00:06)    
+## zixiz    pts/24       s-169-232-191-14 Sat Jan 22 00:44 - 00:45  (00:00)    
+## zixiz    pts/21       s-169-232-191-14 Sat Jan 22 00:14 - 00:35  (00:20)    
+## yuruidon pts/10       42.166.94.34.bc. Fri Jan 21 21:08 - 22:51  (01:42)    
+## consents consented confers confered presents presented prefers prefered
+## 
+## real 0m5.002s
+## user 0m0.000s
+## sys  0m0.002s
+```</code></pre>
+<p><strong>Solution: cal outputs the calendar for current month. cal 2021 outputs calendar for 2021. cal 9 1752 outputs calendar for september in 1752, but days 3 - 13 are missing, which is unusual. date outputs our current coordinated universal time. hostname outputs our current server name (teaching server). arch outputs computer architecture, which is x86_64. uname -a outputs all the information of the operating system name and system hardware. in the teaching server. uptime outputs how long my system has been running along with the number of users with running sessions and system load averages for the past 1,5 and 15 minutes. who am i outputs users who are logged into the system. who outputs my username. w outputs who are logged into the system and what they are doing. id outputs my user and group names and corresponding ID numbers. last |head outputs few most recent logged in users. echo {con,pre}{sent,fer}{s,ed} outputs combination of all possible words from the sets. time sleep 5 makes the current terminal session to wait 5 seconds. history | tail shows the last 10 commands I used. </strong></p>
 </div>
 </div>
 
