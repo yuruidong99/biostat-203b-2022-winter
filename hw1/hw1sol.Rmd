@@ -31,6 +31,8 @@ sessionInfo()
 ## Q2. Data ethics training
 
 This exercise (and later in this course) uses the [MIMIC-IV data](https://mimic-iv.mit.edu), a freely accessible critical care database developed by the MIT Lab for Computational Physiology. Follow the instructions at <https://mimic.mit.edu/docs/gettingstarted/> to (1) complete the CITI `Data or Specimens Only Research` course and (2) obtain the PhysioNet credential for using the MIMIC-IV data. Display the verification links to your completion report and completion certificate here. (Hint: The CITI training takes a couple hours and the PhysioNet credentialing takes a couple days; do not leave it to the last minute.)
+https://www.citiprogram.org/verify/?kce24533e-bfde-4ffd-aa2d-8194404e8971-46593845
+https://www.citiprogram.org/verify/?w69dec287-795b-408d-a7ec-54d36f1c6967-46593845
 
 ## Q3. Linux Shell Commands
 
@@ -59,24 +61,41 @@ Please, do **not** put these data files into Git; they are big. Do **not** copy 
       done
     ```
 Display the number of lines in each data file using a similar loop.
+    ```{bash}
+    for datafile in /mnt/mimiciv/1.0/core/*.gz
+      do
+        awk 'END { print NR }' $datafile
+      done
+    ```
 
 5. Display the first few lines of `admissions.csv.gz`. How many rows are in this data file? How many unique patients (identified by `subject_id`) are in this data file? (Hint: combine Linux commands `zcat`, `head`/`tail`, `awk`, `sort`, `uniq`, `wc`, and so on.)
 
+    ```{bash}
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | head -10
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk 'END { print NR }'
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $1 }' | tail -n+2 | sort | uniq | wc -l
+    ```
 6. What are the possible values taken by each of the variable `admission_type`, `admission_location`, `insurance`, and `ethnicity`? Also report the count for each unique value of these variables. (Hint: combine Linux commands `zcat`, `head`/`tail`, `awk`, `uniq -c`, `wc`, and so on.)
+    ```{bash}
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $6 }' | tail -n+2 | sort | uniq -c
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $7 }' | tail -n+2 | sort | uniq -c
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $9 }' | tail -n+2 | sort | uniq -c
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $12 }' | tail -n+2 | sort | uniq -c
+    ```
 
 ## Q4. Who's popular in Price and Prejudice
 
-1. You and your friend just have finished reading *Pride and Prejudice* by Jane Austen. Among the four main characters in the book, Elizabeth, Jane, Lydia, and Darcy, your friend thinks that Darcy was the most mentioned. You, however, are certain it was Elizabeth. Obtain the full text of the novel from <http://www.gutenberg.org/cache/epub/42671/pg42671.txt> and save to your local folder. 
+1. You and your friend just have finished reading *Pride and Prejudice* by Jane Austen. Among the four main characters in the book, Elizabeth, Jane, Lydia, and Darcy, your friend thinks that Darcy was the most mentioned. You, however, are certain it was Elizabeth. Obtain the full text of the novel from <http://www.gutenberg.org/cache/epub/42671/pg42671.txt> and save to your local folder.  
+
     ```{bash, eval=FALSE}
     wget -nc http://www.gutenberg.org/cache/epub/42671/pg42671.txt
     ```
 Explain what `wget -nc` does. Do **not** put this text file `pg42671.txt` in Git. Complete the following loop to tabulate the number of times each of the four characters is mentioned using Linux commands.
     ```{bash, eval=FALSE}
-    wget -nc http://www.gutenberg.org/cache/epub/42671/pg42671.txt
     for char in Elizabeth Jane Lydia Darcy
     do
       echo $char:
-      # some commands here
+      grep -o -i $char pg42671.txt | wc -l
     done
     ```
 
@@ -87,7 +106,9 @@ Explain what `wget -nc` does. Do **not** put this text file `pg42671.txt` in Git
     and
     ```{bash eval=FALSE}
     echo 'hello, world' >> test2.txt
+
     ```
+**Solution: Using > direct the output from the command to our file, which will overwrite the previous string. Using >> appends the output from the command to our file, which preserves the output from previous command.**
 
 3. Using your favorite text editor (e.g., `vi`), type the following and save the file as `middle.sh`:
     ```{bash eval=FALSE}
@@ -101,7 +122,12 @@ Using `chmod` make the file executable by the owner, and run
     ./middle.sh pg42671.txt 20 5
     ```
 Explain the output. Explain the meaning of `"$1"`, `"$2"`, and `"$3"` in this shell script. Why do we need the first line of the shell script?
+**Solution: The output is the name of the author and the editor. **
 
 ### Q5. More fun with Linux
 
 Try following commands in Bash and interpret the results: `cal`, `cal 2021`, `cal 9 1752` (anything unusual?), `date`, `hostname`, `arch`, `uname -a`, `uptime`, `who am i`, `who`, `w`, `id`, `last | head`, `echo {con,pre}{sent,fer}{s,ed}`, `time sleep 5`, `history | tail`.
+    ```{bash}
+    cal
+    ```
+
