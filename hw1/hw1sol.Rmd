@@ -32,6 +32,9 @@ sessionInfo()
 
 This exercise (and later in this course) uses the [MIMIC-IV data](https://mimic-iv.mit.edu), a freely accessible critical care database developed by the MIT Lab for Computational Physiology. Follow the instructions at <https://mimic.mit.edu/docs/gettingstarted/> to (1) complete the CITI `Data or Specimens Only Research` course and (2) obtain the PhysioNet credential for using the MIMIC-IV data. Display the verification links to your completion report and completion certificate here. (Hint: The CITI training takes a couple hours and the PhysioNet credentialing takes a couple days; do not leave it to the last minute.)
 
+https://www.citiprogram.org/verify/?kce24533e-bfde-4ffd-aa2d-8194404e8971-46593845
+https://www.citiprogram.org/verify/?w69dec287-795b-408d-a7ec-54d36f1c6967-46593845
+
 ## Q3. Linux Shell Commands
 
 1. The `/mnt/mimiciv/1.0` folder on teaching server contains data sets from MIMIC-IV. Refer to the documentation <https://mimic.mit.edu/docs/iv/> for details of data files.  
@@ -48,9 +51,9 @@ Please, do **not** put these data files into Git; they are big. Do **not** copy 
     ls -l /mnt/mimiciv/1.0/hosp
     ls -l /mnt/mimiciv/1.0/icu
     ```
-**solution:gz means that the files are compressed, making them easier to download.**
+**Solution: gz means that the files are compressed, making them easier to download.**
 3. Briefly describe what bash commands `zcat`, `zless`, `zmore`, and `zgrep` do.
-
+**Solution: zcat allows us to view the contents of a compressed file without decompressing it first; zmore allows us to browses a compressed text file screen by screen without decompressing it first; zless works the same way as zmore but having more functionalities such as scrolling upwarxs and downards through the input; zgrep allows us to search out expressions from a compressed file.**
 4. What's the output of following bash script?
     ```{bash, eval=F}
     for datafile in /mnt/mimiciv/1.0/core/*.gz
@@ -59,26 +62,54 @@ Please, do **not** put these data files into Git; they are big. Do **not** copy 
       done
     ```
 Display the number of lines in each data file using a similar loop.
+    ```{bash}
+    for datafile in /mnt/mimiciv/1.0/core/*.gz
+      do
+        awk 'END { print NR }' $datafile
+      done
+    ```
 
 5. Display the first few lines of `admissions.csv.gz`. How many rows are in this data file? How many unique patients (identified by `subject_id`) are in this data file? (Hint: combine Linux commands `zcat`, `head`/`tail`, `awk`, `sort`, `uniq`, `wc`, and so on.)
 
+    ```{bash}
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | head -10
+
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk 'END { print NR }'
+
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $1 }' | 
+tail -n +2 | sort | uniq | wc -l
+    ```
 6. What are the possible values taken by each of the variable `admission_type`, `admission_location`, `insurance`, and `ethnicity`? Also report the count for each unique value of these variables. (Hint: combine Linux commands `zcat`, `head`/`tail`, `awk`, `uniq -c`, `wc`, and so on.)
+    ```{bash}
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $6 }' | 
+tail -n +2 | sort | uniq -c
+
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $7 }' | 
+tail -n +2 | sort | uniq -c
+
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $9 }' | 
+tail -n +2 | sort | uniq -c
+
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $12 }' | 
+tail -n +2 | sort | uniq -c
+    ```
 
 ## Q4. Who's popular in Price and Prejudice
 
-1. You and your friend just have finished reading *Pride and Prejudice* by Jane Austen. Among the four main characters in the book, Elizabeth, Jane, Lydia, and Darcy, your friend thinks that Darcy was the most mentioned. You, however, are certain it was Elizabeth. Obtain the full text of the novel from <http://www.gutenberg.org/cache/epub/42671/pg42671.txt> and save to your local folder. 
+1. You and your friend just have finished reading *Pride and Prejudice* by Jane Austen. Among the four main characters in the book, Elizabeth, Jane, Lydia, and Darcy, your friend thinks that Darcy was the most mentioned. You, however, are certain it was Elizabeth. Obtain the full text of the novel from <http://www.gutenberg.org/cache/epub/42671/pg42671.txt> and save to your local folder.  
+
     ```{bash, eval=FALSE}
     wget -nc http://www.gutenberg.org/cache/epub/42671/pg42671.txt
     ```
 Explain what `wget -nc` does. Do **not** put this text file `pg42671.txt` in Git. Complete the following loop to tabulate the number of times each of the four characters is mentioned using Linux commands.
     ```{bash, eval=FALSE}
-    wget -nc http://www.gutenberg.org/cache/epub/42671/pg42671.txt
     for char in Elizabeth Jane Lydia Darcy
     do
       echo $char:
-      # some commands here
+      grep -o -i $char pg42671.txt | wc -l
     done
     ```
+**Solution: wget -nc is used to download file from the given website link, -nc is added to prevent redownloaded file overwriting the old file. **
 
 2. What's the difference between the following two commands?
     ```{bash eval=FALSE}
@@ -88,6 +119,7 @@ Explain what `wget -nc` does. Do **not** put this text file `pg42671.txt` in Git
     ```{bash eval=FALSE}
     echo 'hello, world' >> test2.txt
     ```
+**Solution: Using > direct the output from the command to our file, which will overwrite the previous string. Using >> appends the output from the command to our file, which preserves the output from previous command.**
 
 3. Using your favorite text editor (e.g., `vi`), type the following and save the file as `middle.sh`:
     ```{bash eval=FALSE}
@@ -98,10 +130,45 @@ Explain what `wget -nc` does. Do **not** put this text file `pg42671.txt` in Git
     ```
 Using `chmod` make the file executable by the owner, and run 
     ```{bash eval=FALSE}
+    chmod +x middle.sh
     ./middle.sh pg42671.txt 20 5
     ```
 Explain the output. Explain the meaning of `"$1"`, `"$2"`, and `"$3"` in this shell script. Why do we need the first line of the shell script?
+**Solution: The output is the name of the author and the editor. $1 corresponds to file name, $2 corresponds to 20 and $3 corresponds to 5. This means "Display the last 5 lines of the first 20 lines of file pg42671.txt. $1 $2 and $3 represent commandline arguments in a shell script. We need the first line of the shell script because #! tells the operating system what interpreter to use to run the script. Here we are using /bin/sh. Therefore out commands will be fed to the command interpreter."**
 
 ### Q5. More fun with Linux
 
 Try following commands in Bash and interpret the results: `cal`, `cal 2021`, `cal 9 1752` (anything unusual?), `date`, `hostname`, `arch`, `uname -a`, `uptime`, `who am i`, `who`, `w`, `id`, `last | head`, `echo {con,pre}{sent,fer}{s,ed}`, `time sleep 5`, `history | tail`.
+    ```{bash}
+    cal
+    cal 2021
+    cal 9 1752
+    date
+    hostname
+    arch
+    uname -a
+    uptime
+    whoami
+    who
+    w
+    id
+    last | head
+    echo {con,pre}{sent,fer}{s,ed}
+    time sleep 5 
+    history | tail
+    ```
+    
+Solution: cal outputs the calendar for current month. cal 2021 outputs calendar 
+for 2021. cal 9 1752 outputs calendar for september in 1752, but days 3 - 13 
+are missing, which is unusual. date outputs our current coordinated universal 
+time. hostname outputs our current server name (teaching server). arch outputs 
+computer architecture, which is x86_64. uname -a outputs all the information of 
+the operating system name and system hardware.  in the teaching server. uptime 
+outputs how long my system has been running along with the number of users with 
+running sessions and system load averages for the past 1,5 and 15 minutes. who 
+am i outputs users who are logged into the system. who outputs my username. w 
+outputs who are logged into the system and what they are doing. id outputs my 
+user and group names and corresponding ID numbers. last |head outputs few most 
+recent logged in users. echo {con,pre}{sent,fer}{s,ed} outputs combination of 
+all possible words from the sets. time sleep 5 makes the current terminal 
+session to wait 5 seconds. history | tail shows the last 10 commands I used.
