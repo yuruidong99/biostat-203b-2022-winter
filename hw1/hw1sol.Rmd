@@ -77,21 +77,21 @@ zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | head -10
 zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk 'END { print NR }'
 
 zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $1 }' | 
-tail -n + 2 | sort | uniq | wc -l
+tail -n +2 | sort | uniq | wc -l
     ```
 6. What are the possible values taken by each of the variable `admission_type`, `admission_location`, `insurance`, and `ethnicity`? Also report the count for each unique value of these variables. (Hint: combine Linux commands `zcat`, `head`/`tail`, `awk`, `uniq -c`, `wc`, and so on.)
     ```{bash}
 zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $6 }' | 
-tail -n + 2 | sort | uniq -c
+tail -n +2 | sort | uniq -c
 
 zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $7 }' | 
-tail -n + 2 | sort | uniq -c
+tail -n +2 | sort | uniq -c
 
 zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $9 }' | 
-tail -n + 2 | sort | uniq -c
+tail -n +2 | sort | uniq -c
 
 zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $12 }' | 
-tail -n + 2 | sort | uniq -c
+tail -n +2 | sort | uniq -c
     ```
 
 ## Q4. Who's popular in Price and Prejudice
