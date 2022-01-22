@@ -73,15 +73,25 @@ Display the number of lines in each data file using a similar loop.
 
     ```{bash}
 zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | head -10
+
 zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk 'END { print NR }'
-zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $1 }' | tail -n+2 | sort | uniq | wc -l
+
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $1 }' | 
+tail -n + 2 | sort | uniq | wc -l
     ```
 6. What are the possible values taken by each of the variable `admission_type`, `admission_location`, `insurance`, and `ethnicity`? Also report the count for each unique value of these variables. (Hint: combine Linux commands `zcat`, `head`/`tail`, `awk`, `uniq -c`, `wc`, and so on.)
     ```{bash}
-zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $6 }' | tail -n+2 | sort | uniq -c
-zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $7 }' | tail -n+2 | sort | uniq -c
-zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $9 }' | tail -n+2 | sort | uniq -c
-zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $12 }' | tail -n+2 | sort | uniq -c
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $6 }' | 
+tail -n + 2 | sort | uniq -c
+
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $7 }' | 
+tail -n + 2 | sort | uniq -c
+
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $9 }' | 
+tail -n + 2 | sort | uniq -c
+
+zcat /mnt/mimiciv/1.0/core/admissions.csv.gz | awk -F, '{ print $12 }' | 
+tail -n + 2 | sort | uniq -c
     ```
 
 ## Q4. Who's popular in Price and Prejudice
@@ -148,4 +158,17 @@ Try following commands in Bash and interpret the results: `cal`, `cal 2021`, `ca
     history | tail
     ```
     
-**Solution: cal outputs the calendar for current month. cal 2021 outputs calendar for 2021. cal 9 1752 outputs calendar for september in 1752, but days 3 - 13 are missing, which is unusual. date outputs our current coordinated universal time. hostname outputs our current server name (teaching server). arch outputs computer architecture, which is x86_64. uname -a outputs all the information of the operating system name and system hardware.  in the teaching server. uptime outputs how long my system has been running along with the number of users with running sessions and system load averages for the past 1,5 and 15 minutes. who am i outputs users who are logged into the system. who outputs my username. w outputs who are logged into the system and what they are doing. id outputs my user and group names and corresponding ID numbers. last |head outputs few most recent logged in users. echo {con,pre}{sent,fer}{s,ed} outputs combination of all possible words from the sets. time sleep 5 makes the current terminal session to wait 5 seconds. history | tail shows the last 10 commands I used. **
+Solution: cal outputs the calendar for current month. cal 2021 outputs calendar 
+for 2021. cal 9 1752 outputs calendar for september in 1752, but days 3 - 13 
+are missing, which is unusual. date outputs our current coordinated universal 
+time. hostname outputs our current server name (teaching server). arch outputs 
+computer architecture, which is x86_64. uname -a outputs all the information of 
+the operating system name and system hardware.  in the teaching server. uptime 
+outputs how long my system has been running along with the number of users with 
+running sessions and system load averages for the past 1,5 and 15 minutes. who 
+am i outputs users who are logged into the system. who outputs my username. w 
+outputs who are logged into the system and what they are doing. id outputs my 
+user and group names and corresponding ID numbers. last |head outputs few most 
+recent logged in users. echo {con,pre}{sent,fer}{s,ed} outputs combination of 
+all possible words from the sets. time sleep 5 makes the current terminal 
+session to wait 5 seconds. history | tail shows the last 10 commands I used.
