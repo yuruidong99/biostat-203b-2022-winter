@@ -56,7 +56,7 @@
 
 -   Are the materials (files and instructions) submitted to the `main` branch sufficient for reproducing all the results? Just click the `knit` button will produce the final `html` on teaching server? 
 
-    We want lines 101-111 and 132-135 to be `eval = T`
+    We want lines 101-111 and 132-135 to be `eval = T`. Further, to do that, we need the middle.sh file. `-4`.
 
 -   If necessary, are there clear instructions, either in report or in a separate file, how to reproduce the results?
 
