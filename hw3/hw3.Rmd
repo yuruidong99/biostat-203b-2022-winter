@@ -197,24 +197,11 @@ mimic_icu_cohort <- icustays_tble %>%
   filter(age_at_admission >= 18) %>%
   left_join(labevents_tble, by = "subject_id") %>%
   left_join(chartevents_tble, by = "stay_id") %>%
-  mutate(alive_days_before_death= day(deathtime) - day(admittime)) %>%
-  mutate(thirty_day_mort = alive_days_before_death > 0) %>%
+  mutate(alive_days_before_death = day(dod) - day(admittime)) %>%
+  mutate(thirty_day_mort = alive_days_before_death < 30) %>%
   replace_na(list(thirty_day_mort = FALSE)) %>%
-  print(width = inf)
-```
-
-```{r}
-mimic_icu_cohort <- icustays_tble %>% 
-  left_join(admissions_tble, by = c("subject_id", "hadm_id"))%>%
-  left_join(patients_tble, by = "subject_id") %>%
-  left_join(labevents_tble, by = "subject_id") %>%
-  left_join(chartevents_tble, by = "stay_id") %>%
-  mutate(age_hadm = anchor_age - anchor_year + year(admittime)) %>%
-  filter(age_hadm >= 18) %>%
-  mutate(hadm_to_death = ifelse(is.na(deathtime), Inf, deathtime - admittime)) %>%
-  mutate(thirty_day_mort = hadm_to_death <= 2592000) %>%
-  print(width = Inf)
- 
+  print(width = inf) %>%
+  write_rds("mimic_icu_cohort.rds")
 ```
 
 Close database connection and clear workspace.
