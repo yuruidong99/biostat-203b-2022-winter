@@ -186,7 +186,7 @@ if (!dir.exists("mimiciv_shiny")) {
 ```
 
 ```{r}
-mimic_icu_cohort <- icustays_tble %>%
+icu_cohort <- icustays_tble %>%
   left_join(admissions_tble, by = c("subject_id", "hadm_id")) %>%
   left_join(patients_tble, by = "subject_id") %>%
   mutate(age_at_admission = anchor_age - anchor_year + year(admittime)) %>%
@@ -197,17 +197,17 @@ mimic_icu_cohort <- icustays_tble %>%
   mutate(thirty_day_mort = date(dod) - date(admittime) <= 30) %>%
   replace_na(list(thirty_day_mort = FALSE)) %>% 
   print(width = Inf)
-saveRDS(as.data.frame(mimic_icu_cohort), file = "mimic_icu_cohort.rds")
+saveRDS(as.data.frame(icu_cohort), file = "icu_cohort.rds")
 ```
 ```{r}
 # Summary Statistics
-head(mimic_icu_cohort)
-summary(mimic_icu_cohort)
-sum(mimic_icu_cohort$thirty_day_mort)
+head(icu_cohort)
+summary(icu_cohort)
+sum(icu_cohort$thirty_day_mort)
 ```
 
 ```{r}
-class(mimic_icu_cohort)
+class(icu_cohort)
 ```
 Close database connection and clear workspace.
 ```{r, eval=F}

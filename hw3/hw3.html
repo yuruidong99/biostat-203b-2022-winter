@@ -744,7 +744,7 @@ chartevents_tble &lt;- chartevents_tble %&gt;%
 if (!dir.exists(&quot;mimiciv_shiny&quot;)) {
   dir.create(&quot;mimiciv_shiny&quot;)
 }</code></pre>
-<pre class="r"><code>mimic_icu_cohort &lt;- icustays_tble %&gt;%
+<pre class="r"><code>icu_cohort &lt;- icustays_tble %&gt;%
   left_join(admissions_tble, by = c(&quot;subject_id&quot;, &quot;hadm_id&quot;)) %&gt;%
   left_join(patients_tble, by = &quot;subject_id&quot;) %&gt;%
   mutate(age_at_admission = anchor_age - anchor_year + year(admittime)) %&gt;%
@@ -877,9 +877,9 @@ if (!dir.exists(&quot;mimiciv_shiny&quot;)) {
 ##  9    139 FALSE          
 ## 10    137 FALSE          
 ## # … with 53,140 more rows</code></pre>
-<pre class="r"><code>saveRDS(as.data.frame(mimic_icu_cohort), file = &quot;mimic_icu_cohort.rds&quot;)</code></pre>
+<pre class="r"><code>saveRDS(as.data.frame(icu_cohort), file = &quot;icu_cohort.rds&quot;)</code></pre>
 <pre class="r"><code># Summary Statistics
-head(mimic_icu_cohort)</code></pre>
+head(icu_cohort)</code></pre>
 <pre><code>## # A tibble: 6 × 43
 ##   subject_id intime               hadm_id  stay_id first_careunit last_careunit 
 ##        &lt;int&gt; &lt;dttm&gt;                 &lt;int&gt;    &lt;int&gt; &lt;chr&gt;          &lt;chr&gt;         
@@ -896,7 +896,7 @@ head(mimic_icu_cohort)</code></pre>
 ## #   edouttime &lt;dttm&gt;, hospital_expire_flag &lt;int&gt;, gender &lt;chr&gt;,
 ## #   anchor_age &lt;int&gt;, anchor_year &lt;int&gt;, anchor_year_group &lt;chr&gt;, dod &lt;date&gt;,
 ## #   age_at_admission &lt;int&gt;, mean_blood_pressure &lt;dbl&gt;, …</code></pre>
-<pre class="r"><code>summary(mimic_icu_cohort)</code></pre>
+<pre class="r"><code>summary(icu_cohort)</code></pre>
 <pre><code>##    subject_id           intime                       hadm_id        
 ##  Min.   :10000032   Min.   :2110-01-11 10:16:06   Min.   :20000094  
 ##  1st Qu.:12483760   1st Qu.:2132-11-03 21:59:53   1st Qu.:22478418  
@@ -1001,9 +1001,9 @@ head(mimic_icu_cohort)</code></pre>
 ##  3rd Qu.: 4.500   3rd Qu.:141.0                  
 ##  Max.   :13.000   Max.   :180.0                  
 ##  NA&#39;s   :719      NA&#39;s   :689</code></pre>
-<pre class="r"><code>sum(mimic_icu_cohort$thirty_day_mort)</code></pre>
+<pre class="r"><code>sum(icu_cohort$thirty_day_mort)</code></pre>
 <pre><code>## [1] 5436</code></pre>
-<pre class="r"><code>class(mimic_icu_cohort)</code></pre>
+<pre class="r"><code>class(icu_cohort)</code></pre>
 <pre><code>## [1] &quot;tbl_df&quot;     &quot;tbl&quot;        &quot;data.frame&quot;</code></pre>
 <p>Close database connection and clear workspace.</p>
 <pre class="r"><code>dbDisconnect(con)
