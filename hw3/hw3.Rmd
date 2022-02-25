@@ -1,6 +1,6 @@
 ---
 title: "Biostat 203B Homework 3"
-
+Author: Yurui Dong
 subtitle: Due Feb 25 @ 11:59PM
 output:
   # ioslides_presentation: default
@@ -84,7 +84,6 @@ icustays_tble <- icustays_tble %>%
 
 4. Connect to the `admissions` table and only keep the patients who have a match in `icustays_tble` (according to `subject_id` and `hadm_id`).
 ```{r}
-# # TODO
 admissions_tble <- tbl(con, "admissions") %>%
   show_query() %>%
   print(width = Inf)
@@ -96,8 +95,6 @@ admissions_tble <- admissions_tble %>%
 
 5. Connect to the `patients` table and only keep the patients who have a match in `icustays_tble` (according to `subject_id`).
 ```{r}
-# # TODO
-# patients_tble <-
 patients_tble <- tbl(con, "patients") %>%
   show_query() %>%
   print(width = Inf)
@@ -140,25 +137,20 @@ labevents_tble <- labevents_tble %>%
 ```{r}
 # rename rows, making it more readable
 labevents_tble <- labevents_tble %>% 
-  rename_at(2:11, ~ c("bicarbonate", "calcium", "chloride", "creatinine", 
-                      "glucose", "magnesium", "potassium", "sodium",
-                      "hematocrit", "white_blood_cell_count")) %>%
+  rename_at(2:11, ~ c("chloride","bicarbonate","glucose",
+                      "white_blood_cell_count", "creatinine", "calcium", 
+                      "magnesium", "hematocrit", "potassium", "sodium")) %>%
   print(width = Inf)
 ```
 
 7. Connect to `chartevents` table and retrieve a subset that only contain subjects who appear in `icustays_tble` and the chart events listed in HW2.
 ```{r}
-# # TODO
 chartevents_tble <- tbl(con, "chartevents") %>% 
   semi_join(icustays_tble, by = "subject_id") %>%
   select(subject_id, hadm_id, stay_id, itemid, charttime, valuenum) %>%
   filter(itemid %in% c(220045, 220181, 220179, 223761, 220210)) %>%
   show_query() %>%
   print(width = Inf)
-
-
-
-
 ```
 
 Only keep the first chart events during ICU stay and pivot chart events to become variables/columns.
@@ -180,7 +172,7 @@ chartevents_tble <- chartevents_tble %>%
 # rename rows, making it more readable
 chartevents_tble <- chartevents_tble %>% 
   rename_at(2:6, ~ c("mean_blood_pressure", "systolic_blood_pressure", "temperature", 
-                      "heart_rate","respiratory_rate")) %>%
+                      "respiratory_rate","heart_rate")) %>%
   print(width = Inf)
 ```
 
@@ -205,7 +197,15 @@ mimic_icu_cohort <- icustays_tble %>%
   mutate(thirty_day_mort = date(dod) - date(admittime) <= 30) %>%
   replace_na(list(thirty_day_mort = FALSE)) %>% 
   print(width = Inf)
+saveRDS(as.data.frame(mimic_icu_cohort), file = "mimic_icu_cohort.rds")
 ```
+```{r}
+# Summary Statistics
+head(mimic_icu_cohort)
+summary(mimic_icu_cohort)
+sum(mimic_icu_cohort$thirty_day_mort)
+```
+
 ```{r}
 class(mimic_icu_cohort)
 ```
@@ -218,10 +218,4 @@ rm(list = ls())
 ## Q2. Shiny app
 
 Develop a Shiny app for exploring the ICU cohort data created in Q1. The app should reside in the `mimiciv_shiny` folder. The app should provide easy access to the graphical and numerical summaries of variables (demographics, lab measurements, vitals) in the ICU cohort.
-```{r}
-#mimic_icu_cohort <- readRDS("~/biostat-203b-2022-winter/hw3/mimicv_shiny/mimic_icu_cohort.rds")
-head(mimic_icu_cohort)
-summary(mimic_icu_cohort)
-sum(mimic_icu_cohort$thirty_day_mort)
-```
 

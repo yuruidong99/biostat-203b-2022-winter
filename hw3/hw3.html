@@ -336,8 +336,7 @@ icustays_tble &lt;- tbl(con, &quot;icustays&quot;) %&gt;%
 <ol start="4" style="list-style-type: decimal">
 <li>Connect to the <code>admissions</code> table and only keep the patients who have a match in <code>icustays_tble</code> (according to <code>subject_id</code> and <code>hadm_id</code>).</li>
 </ol>
-<pre class="r"><code># # TODO
-admissions_tble &lt;- tbl(con, &quot;admissions&quot;) %&gt;%
+<pre class="r"><code>admissions_tble &lt;- tbl(con, &quot;admissions&quot;) %&gt;%
   show_query() %&gt;%
   print(width = Inf)</code></pre>
 <pre><code>## &lt;SQL&gt;
@@ -463,9 +462,7 @@ admissions_tble &lt;- tbl(con, &quot;admissions&quot;) %&gt;%
 <ol start="5" style="list-style-type: decimal">
 <li>Connect to the <code>patients</code> table and only keep the patients who have a match in <code>icustays_tble</code> (according to <code>subject_id</code>).</li>
 </ol>
-<pre class="r"><code># # TODO
-# patients_tble &lt;-
-patients_tble &lt;- tbl(con, &quot;patients&quot;) %&gt;%
+<pre class="r"><code>patients_tble &lt;- tbl(con, &quot;patients&quot;) %&gt;%
   show_query() %&gt;%
   print(width = Inf)</code></pre>
 <pre><code>## &lt;SQL&gt;
@@ -609,42 +606,41 @@ labevents_tble &lt;- labevents_tble %&gt;%
 ## # … with more rows</code></pre>
 <pre class="r"><code># rename rows, making it more readable
 labevents_tble &lt;- labevents_tble %&gt;% 
-  rename_at(2:11, ~ c(&quot;bicarbonate&quot;, &quot;calcium&quot;, &quot;chloride&quot;, &quot;creatinine&quot;, 
-                      &quot;glucose&quot;, &quot;magnesium&quot;, &quot;potassium&quot;, &quot;sodium&quot;,
-                      &quot;hematocrit&quot;, &quot;white_blood_cell_count&quot;)) %&gt;%
+  rename_at(2:11, ~ c(&quot;chloride&quot;,&quot;bicarbonate&quot;,&quot;glucose&quot;,
+                      &quot;white_blood_cell_count&quot;, &quot;creatinine&quot;, &quot;calcium&quot;, 
+                      &quot;magnesium&quot;, &quot;hematocrit&quot;, &quot;potassium&quot;, &quot;sodium&quot;)) %&gt;%
   print(width = Inf)</code></pre>
 <pre><code>## # Source:   lazy query [?? x 11]
 ## # Database: BigQueryConnection
-##    subject_id bicarbonate calcium chloride creatinine glucose magnesium
-##         &lt;int&gt;       &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;
-##  1   10032409          91      21      310        3.1     0.8       9  
-##  2   10191980         104      24      151       17.9     0.9       7.7
-##  3   10201891         104      29      124       20.9     0.6       8.1
-##  4   10218965         107      22      106        7       0.5       8  
-##  5   10225055         107      25       95        8.3     0.8       8.2
-##  6   10254774         116      21      169       13       0.8       8  
-##  7   10259507          91      37      148        9.1     0.6       8.3
-##  8   10291098         108      20      121        8.3     1.2       7.9
-##  9   10296929         105      25       99        8.4     0.8       8.2
-## 10   10441044         108      18      123       16.6     0.9       7.8
-##    potassium sodium hematocrit white_blood_cell_count
-##        &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;                  &lt;dbl&gt;
-##  1       1.7   34.8        4.5                    126
-##  2       1.9   25          4.2                    136
-##  3       1.9   37.8        4.1                    140
-##  4       2.1   26.5        3.7                    137
-##  5       1.9   34.5        4.3                    143
-##  6       2.3   32.4        3.8                    147
-##  7      27.3   41.7        3.3                    136
-##  8       1.8   50          5.6                    140
-##  9       2.1   22.3        3.9                    138
-## 10       1.9   51.4        4.2                    143
+##    subject_id chloride bicarbonate glucose white_blood_cell_count creatinine
+##         &lt;int&gt;    &lt;dbl&gt;       &lt;dbl&gt;   &lt;dbl&gt;                  &lt;dbl&gt;      &lt;dbl&gt;
+##  1   10008287      107          24     121                   14.2        0.5
+##  2   10047599      110          23     120                    8.5        0.9
+##  3   10071302       94          31     106                   21.4        0.7
+##  4   10147087      101          28     190                   13.8        1.2
+##  5   10152525      104          24      94                   12.9        1.1
+##  6   10229642      113          24     182                   11          1  
+##  7   10234917      104          24     169                    1.1        0.8
+##  8   10352416      109          19     168                    5.3        1  
+##  9   10362783      104          22     116                   11.9        1  
+## 10   10494449      101          26     137                   10          1.1
+##    calcium magnesium hematocrit potassium sodium
+##      &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;
+##  1     8.3       1.9       35.4       3.7    141
+##  2     7.4       2.2       31.2       4.3    140
+##  3     8         1.7       27.4       3.7    134
+##  4     8.6       2.3       37.5       4.4    139
+##  5     9.9       2.5       41.5       4.6    138
+##  6     7.4       2.1       22.5       4.3    140
+##  7     8.9       1.7       25.9       3.7    137
+##  8     7.2       1         27.8       3.5    136
+##  9     8.1       1.7       33.2       4.9    137
+## 10     9.2       1.9       36.4       4.5    137
 ## # … with more rows</code></pre>
 <ol start="7" style="list-style-type: decimal">
 <li>Connect to <code>chartevents</code> table and retrieve a subset that only contain subjects who appear in <code>icustays_tble</code> and the chart events listed in HW2.</li>
 </ol>
-<pre class="r"><code># # TODO
-chartevents_tble &lt;- tbl(con, &quot;chartevents&quot;) %&gt;% 
+<pre class="r"><code>chartevents_tble &lt;- tbl(con, &quot;chartevents&quot;) %&gt;% 
   semi_join(icustays_tble, by = &quot;subject_id&quot;) %&gt;%
   select(subject_id, hadm_id, stay_id, itemid, charttime, valuenum) %&gt;%
   filter(itemid %in% c(220045, 220181, 220179, 223761, 220210)) %&gt;%
@@ -712,34 +708,34 @@ chartevents_tble &lt;- tbl(con, &quot;chartevents&quot;) %&gt;%
 <pre class="r"><code># rename rows, making it more readable
 chartevents_tble &lt;- chartevents_tble %&gt;% 
   rename_at(2:6, ~ c(&quot;mean_blood_pressure&quot;, &quot;systolic_blood_pressure&quot;, &quot;temperature&quot;, 
-                      &quot;heart_rate&quot;,&quot;respiratory_rate&quot;)) %&gt;%
+                      &quot;respiratory_rate&quot;,&quot;heart_rate&quot;)) %&gt;%
   print(width = Inf)</code></pre>
 <pre><code>## # Source:   lazy query [?? x 6]
 ## # Database: BigQueryConnection
-##    subject_id mean_blood_pressure systolic_blood_pressure temperature heart_rate
-##         &lt;int&gt;               &lt;dbl&gt;                   &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;
-##  1   17490822                  94                     107        98.9         19
-##  2   18715650                  62                     101        97.8         21
-##  3   13143396                  71                     115        96.1         15
-##  4   16268194                 130                     174        98.3         21
-##  5   19090272                  75                     128        97.8         13
-##  6   16043222                  90                     129        97.7         14
-##  7   14538836                  89                     114        98.7         16
-##  8   14745805                  90                     121        97.4         26
-##  9   11686906                  95                     148        97.3         17
-## 10   17074525                  64                      93        97.6         14
-##    respiratory_rate
-##               &lt;dbl&gt;
-##  1               80
-##  2               73
-##  3               86
-##  4               81
-##  5               72
-##  6               80
-##  7              105
-##  8              134
-##  9               96
-## 10               90
+##    subject_id mean_blood_pressure systolic_blood_pressure temperature
+##         &lt;int&gt;               &lt;dbl&gt;                   &lt;dbl&gt;       &lt;dbl&gt;
+##  1   12391461                  72                     107        97.4
+##  2   11983913                  54                     107        99  
+##  3   14518697                  79                     119        98.6
+##  4   16373942                  61                     101        97.6
+##  5   19125782                  57                     110        96.4
+##  6   11143810                  62                      72        97.8
+##  7   10151766                  96                     106        98.2
+##  8   15374565                  81                     104        96  
+##  9   14169131                  79                     132        98.9
+## 10   19414438                  60                     103       100. 
+##    respiratory_rate heart_rate
+##               &lt;dbl&gt;      &lt;dbl&gt;
+##  1               19         88
+##  2               22         91
+##  3               20         76
+##  4               13         82
+##  5               14         75
+##  6               22        106
+##  7               28        102
+##  8               28         70
+##  9               22        101
+## 10               17        112
 ## # … with more rows</code></pre>
 <ol start="8" style="list-style-type: decimal">
 <li>Put things together. This step is similar to Q7 of HW2. Using one chain of pipes <code>%&gt;%</code> to perform following data wrangling steps: (i) start with the <code>icustays_tble</code> for the first ICU stay of each unique patient, (ii) merge in admissions and patients tables, (iii) keep adults only (age at admission &gt;= 18), (iv) merge in the labevents and chartevents tables, (v) create an indicator for 30-day mortality, (vi) save the final tibble to an <code>icu_cohort.rds</code> R data file in the <code>mimiciv_shiny</code> folder.</li>
@@ -844,53 +840,45 @@ if (!dir.exists(&quot;mimiciv_shiny&quot;)) {
 ##  8 NA                       52                  99                     144
 ##  9 NA                       24                  85                     120
 ## 10 NA                       49                 117                     140
-##    temperature heart_rate respiratory_rate bicarbonate calcium chloride
-##          &lt;dbl&gt;      &lt;dbl&gt;            &lt;dbl&gt;       &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;
-##  1       102.          16               78          97      22      113
-##  2        98.4          5               91         108      21       99
-##  3        98.7         16               67         104      16       78
-##  4        98.3         12               74          98      23      106
-##  5        98           26               95         105      19      127
-##  6        98.6         23               96          98      26      135
-##  7        98.4         18               89         104      26       99
-##  8        98.4         23               71         106      22      157
-##  9        98.6         17               67         105      24       85
-## 10        99.5         12               72         101      20       98
-##    creatinine glucose magnesium potassium sodium hematocrit
-##         &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;
-##  1        7.8     1         8.2       1.5   30.6        3.3
-##  2        3.5     0.5       8.1       1.8   30.5        4  
-##  3       10.6     1         8.9       1.9   41.6        4.4
-##  4       12.1     0.5       9.2       1.7   36          4.6
-##  5        5.4     8.2       8.4       1.4   30          5  
-##  6        9.2     0.4       9.2       1.6   31.5        4.3
-##  7        3.6     0.8       9         2.2   34.1        4.1
-##  8       14.7     0.8       8.3       1.9   37.1        4  
-##  9        7.1     0.8       9.2       2     34.7        4.3
-## 10       20.1     0.7       9.6       1.8   39.6        3.8
-##    white_blood_cell_count thirty_day_mort
-##                     &lt;dbl&gt; &lt;lgl&gt;          
-##  1                    130 FALSE          
-##  2                    141 FALSE          
-##  3                    139 FALSE          
-##  4                    134 FALSE          
-##  5                    143 FALSE          
-##  6                    138 FALSE          
-##  7                    138 FALSE          
-##  8                    145 FALSE          
-##  9                    139 FALSE          
-## 10                    137 FALSE          
+##    temperature respiratory_rate heart_rate chloride bicarbonate glucose
+##          &lt;dbl&gt;            &lt;dbl&gt;      &lt;dbl&gt;    &lt;dbl&gt;       &lt;dbl&gt;   &lt;dbl&gt;
+##  1       102.                16         78       97          22     113
+##  2        98.4                5         91      108          21      99
+##  3        98.7               16         67      104          16      78
+##  4        98.3               12         74       98          23     106
+##  5        98                 26         95      105          19     127
+##  6        98.6               23         96       98          26     135
+##  7        98.4               18         89      104          26      99
+##  8        98.4               23         71      106          22     157
+##  9        98.6               17         67      105          24      85
+## 10        99.5               12         72      101          20      98
+##    white_blood_cell_count creatinine calcium magnesium hematocrit potassium
+##                     &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;
+##  1                    7.8        1       8.2       1.5       30.6       3.3
+##  2                    3.5        0.5     8.1       1.8       30.5       4  
+##  3                   10.6        1       8.9       1.9       41.6       4.4
+##  4                   12.1        0.5     9.2       1.7       36         4.6
+##  5                    5.4        8.2     8.4       1.4       30         5  
+##  6                    9.2        0.4     9.2       1.6       31.5       4.3
+##  7                    3.6        0.8     9         2.2       34.1       4.1
+##  8                   14.7        0.8     8.3       1.9       37.1       4  
+##  9                    7.1        0.8     9.2       2         34.7       4.3
+## 10                   20.1        0.7     9.6       1.8       39.6       3.8
+##    sodium thirty_day_mort
+##     &lt;dbl&gt; &lt;lgl&gt;          
+##  1    130 FALSE          
+##  2    141 FALSE          
+##  3    139 FALSE          
+##  4    134 FALSE          
+##  5    143 FALSE          
+##  6    138 FALSE          
+##  7    138 FALSE          
+##  8    145 FALSE          
+##  9    139 FALSE          
+## 10    137 FALSE          
 ## # … with 53,140 more rows</code></pre>
-<pre class="r"><code>class(mimic_icu_cohort)</code></pre>
-<pre><code>## [1] &quot;tbl_df&quot;     &quot;tbl&quot;        &quot;data.frame&quot;</code></pre>
-<p>Close database connection and clear workspace.</p>
-<pre class="r"><code>dbDisconnect(con)
-rm(list = ls())</code></pre>
-</div>
-<div id="q2.-shiny-app" class="section level2">
-<h2>Q2. Shiny app</h2>
-<p>Develop a Shiny app for exploring the ICU cohort data created in Q1. The app should reside in the <code>mimiciv_shiny</code> folder. The app should provide easy access to the graphical and numerical summaries of variables (demographics, lab measurements, vitals) in the ICU cohort.</p>
-<pre class="r"><code>#mimic_icu_cohort &lt;- readRDS(&quot;~/biostat-203b-2022-winter/hw3/mimicv_shiny/mimic_icu_cohort.rds&quot;)
+<pre class="r"><code>saveRDS(as.data.frame(mimic_icu_cohort), file = &quot;mimic_icu_cohort.rds&quot;)</code></pre>
+<pre class="r"><code># Summary Statistics
 head(mimic_icu_cohort)</code></pre>
 <pre><code>## # A tibble: 6 × 43
 ##   subject_id intime               hadm_id  stay_id first_careunit last_careunit 
@@ -981,7 +969,7 @@ head(mimic_icu_cohort)</code></pre>
 ##                     3rd Qu.:2173-09-20   3rd Qu.: 78.00   3rd Qu.:    93.00  
 ##                     Max.   :2211-01-17   Max.   :102.00   Max.   :140119.00  
 ##                     NA&#39;s   :45232                         NA&#39;s   :699        
-##  systolic_blood_pressure  temperature       heart_rate     respiratory_rate
+##  systolic_blood_pressure  temperature     respiratory_rate   heart_rate    
 ##  Min.   :    0.0         Min.   :  0.00   Min.   :  0.00   Min.   :  0.00  
 ##  1st Qu.:  106.0         1st Qu.: 97.60   1st Qu.: 15.00   1st Qu.: 74.00  
 ##  Median :  122.0         Median : 98.10   Median : 18.00   Median : 85.00  
@@ -989,15 +977,15 @@ head(mimic_icu_cohort)</code></pre>
 ##  3rd Qu.:  139.0         3rd Qu.: 98.70   3rd Qu.: 22.00   3rd Qu.: 99.00  
 ##  Max.   :12262.0         Max.   :106.00   Max.   :180.00   Max.   :941.00  
 ##  NA&#39;s   :678             NA&#39;s   :948      NA&#39;s   :59       NA&#39;s   :15      
-##   bicarbonate       calcium         chloride      creatinine    
-##  Min.   : 58.0   Min.   : 2.00   Min.   :   7   Min.   :  0.00  
-##  1st Qu.:101.0   1st Qu.:21.00   1st Qu.: 103   1st Qu.:  7.60  
-##  Median :105.0   Median :23.00   Median : 124   Median : 10.50  
-##  Mean   :104.5   Mean   :23.01   Mean   : 141   Mean   : 12.01  
-##  3rd Qu.:108.0   3rd Qu.:25.00   3rd Qu.: 156   3rd Qu.: 14.40  
-##  Max.   :153.0   Max.   :50.00   Max.   :2440   Max.   :572.50  
-##  NA&#39;s   :702     NA&#39;s   :724     NA&#39;s   :711    NA&#39;s   :897     
-##     glucose         magnesium        potassium          sodium     
+##     chloride      bicarbonate       glucose     white_blood_cell_count
+##  Min.   : 58.0   Min.   : 2.00   Min.   :   7   Min.   :  0.00        
+##  1st Qu.:101.0   1st Qu.:21.00   1st Qu.: 103   1st Qu.:  7.60        
+##  Median :105.0   Median :23.00   Median : 124   Median : 10.50        
+##  Mean   :104.5   Mean   :23.01   Mean   : 141   Mean   : 12.01        
+##  3rd Qu.:108.0   3rd Qu.:25.00   3rd Qu.: 156   3rd Qu.: 14.40        
+##  Max.   :153.0   Max.   :50.00   Max.   :2440   Max.   :572.50        
+##  NA&#39;s   :702     NA&#39;s   :724     NA&#39;s   :711    NA&#39;s   :897           
+##    creatinine        calcium         magnesium        hematocrit   
 ##  Min.   : 0.000   Min.   : 0.000   Min.   : 0.000   Min.   : 4.30  
 ##  1st Qu.: 0.700   1st Qu.: 7.900   1st Qu.: 1.700   1st Qu.:28.10  
 ##  Median : 0.900   Median : 8.400   Median : 2.000   Median :32.70  
@@ -1005,16 +993,25 @@ head(mimic_icu_cohort)</code></pre>
 ##  3rd Qu.: 1.300   3rd Qu.: 8.900   3rd Qu.: 2.200   3rd Qu.:37.30  
 ##  Max.   :36.900   Max.   :43.000   Max.   :47.000   Max.   :68.60  
 ##  NA&#39;s   :693      NA&#39;s   :1847     NA&#39;s   :864      NA&#39;s   :898    
-##    hematocrit     white_blood_cell_count thirty_day_mort
-##  Min.   : 0.800   Min.   : 92.0          Mode :logical  
-##  1st Qu.: 3.700   1st Qu.:136.0          FALSE:47714    
-##  Median : 4.100   Median :139.0          TRUE :5436     
-##  Mean   : 4.176   Mean   :138.5                         
-##  3rd Qu.: 4.500   3rd Qu.:141.0                         
-##  Max.   :13.000   Max.   :180.0                         
+##    potassium          sodium      thirty_day_mort
+##  Min.   : 0.800   Min.   : 92.0   Mode :logical  
+##  1st Qu.: 3.700   1st Qu.:136.0   FALSE:47714    
+##  Median : 4.100   Median :139.0   TRUE :5436     
+##  Mean   : 4.176   Mean   :138.5                  
+##  3rd Qu.: 4.500   3rd Qu.:141.0                  
+##  Max.   :13.000   Max.   :180.0                  
 ##  NA&#39;s   :719      NA&#39;s   :689</code></pre>
 <pre class="r"><code>sum(mimic_icu_cohort$thirty_day_mort)</code></pre>
 <pre><code>## [1] 5436</code></pre>
+<pre class="r"><code>class(mimic_icu_cohort)</code></pre>
+<pre><code>## [1] &quot;tbl_df&quot;     &quot;tbl&quot;        &quot;data.frame&quot;</code></pre>
+<p>Close database connection and clear workspace.</p>
+<pre class="r"><code>dbDisconnect(con)
+rm(list = ls())</code></pre>
+</div>
+<div id="q2.-shiny-app" class="section level2">
+<h2>Q2. Shiny app</h2>
+<p>Develop a Shiny app for exploring the ICU cohort data created in Q1. The app should reside in the <code>mimiciv_shiny</code> folder. The app should provide easy access to the graphical and numerical summaries of variables (demographics, lab measurements, vitals) in the ICU cohort.</p>
 </div>
 
 
