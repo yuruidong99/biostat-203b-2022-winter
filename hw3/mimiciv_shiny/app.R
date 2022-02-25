@@ -8,7 +8,6 @@
 #
 
 library(shiny)
-library(ggplot2)
 icu <- readRDS("/Users/yuruidong/downloads/icuu/mimic_icu_cohort.rds")
 head(icu)
 # Define UI for application that draws a histogram
