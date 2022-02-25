@@ -8,8 +8,10 @@
 #
 
 library(shiny)
-icu <- readRDS("/Users/yuruidong/downloads/icuu/mimic_icu_cohort.rds")
+icu <- readRDS("~/biostat-203b-2022-winter/hw3/mimiciv_shiny/mimic_icu_cohort.rds")
 head(icu)
+#icu_cohort <- readRDS("~/203b-hw/hw3/mimic_icu_cohort.rds")
+
 # Define UI for application that draws a histogram
 ui <- fluidPage(
     titlePanel("ICU Cohort Data"),
@@ -47,8 +49,8 @@ ui <- fluidPage(
 
 # Define server logic required to draw a histogram
 server <- function(input, output) {
-    icu <- readRDS("/Users/yuruidong/downloads/icuu/mimic_icu_cohort.rds")
-    output$sum <- renderPrint({
+  icu <- readRDS("~/biostat-203b-2022-winter/hw3/mimiciv_shiny/mimic_icu_cohort.rds")
+  output$sum <- renderPrint({
         summary(icu[input$variable])
     })
     output$table <- renderPrint({
