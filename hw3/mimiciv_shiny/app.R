@@ -8,7 +8,6 @@
 #
 
 library(shiny)
-icu <- readRDS("~/biostat-203b-2022-winter/hw3/mimiciv_shiny/icu_cohort.rds")
 # Define UI for application that draws a histogram
 ui <- fluidPage(
     titlePanel("ICU Cohort Data"),
