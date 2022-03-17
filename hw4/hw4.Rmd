@@ -1,5 +1,6 @@
 ---
 title: "Biostat 203B Homework 4"
+Authot: Yurui Dong
 subtitle: Due Mar 18 @ 11:59PM
 output:
   # ioslides_presentation: default
