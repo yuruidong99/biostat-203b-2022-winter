@@ -1,0 +1,162 @@
+---
+title: "Biostat 203B Homework 4"
+subtitle: Due Mar 18 @ 11:59PM
+output:
+  # ioslides_presentation: default
+  html_document:
+    toc: true
+    toc_depth: 4
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
+```
+
+Display machine information:
+```{r}
+sessionInfo()
+```
+Load database libraries and the tidyverse frontend:
+```{r}
+suppressPackageStartupMessages(library(tidyverse))
+suppressPackageStartupMessages(library(lubridate))
+suppressPackageStartupMessages(library(miceRanger))
+```
+
+## Q1. Missing data
+
+Through the Shiny app developed in HW3, we observe abundant missing values in the MIMIC-IV ICU cohort we created. In this question, we use multiple imputation to obtain a data set without missing values.
+
+0. Read following tutorials on the R package miceRanger for imputation: <https://github.com/farrellday/miceRanger>, <https://cran.r-project.org/web/packages/miceRanger/vignettes/miceAlgorithm.html>.
+
+    A more thorough book treatment of the practical imputation strategies is the book [*_Flexible Imputation of Missing Data_*](https://stefvanbuuren.name/fimd/) by Stef van Buuren. 
+
+1. Explain the jargon MCAR, MAR, and MNAR.
+
+MCAR: missing completely at random, meaning the propensity for a data point to 
+be missing is completely random.
+MAR: missing at random, meaning the propensity for a data point to be missing is 
+not related to the missing data, but it is related to some of the observed data.
+MNAR: missing not at random, meaning that the probability of being missing 
+varies for reasons that are unknown to us. 
+
+2. Explain in a couple of sentences how the Multiple Imputation by Chained Equations (MICE) work.
+
+Multiple Imputation by Chained Equations is a robust, informative method of dealing with missing data in datasets. The procedure ‘fills in’ (imputes) missing data in a dataset through an iterative series of predictive models. In each iteration, each specified variable in the dataset is imputed using the other variables in the dataset. These iterations should be run until it appears that convergence has been met.
+
+3. Perform a data quality check of the ICU stays data. Discard variables with substantial missingness, say >5000 `NA`s. Replace apparent data entry errors by `NA`s.
+```{r}
+# Connect to the BigQuery database `biostat-203b-2022winter.mimic4_v1_0_203b`
+con <- dbConnect(
+    bigrquery::bigquery(),
+    project = "biostat-203b-2022winter",
+    dataset = "mimic4_v1_0_203b",
+    billing = "biostat-203b-2022winter"
+)
+con
+```
+```{r}
+# Connect to the BigQuery database `biostat-203b-2022winter.mimic4_v1_0_203b`
+icu <- read_rds("icu_cohort.rds") %>% print(width = Inf)
+```
+```{r}
+icu %>% select(everything()) %>%  # replace to your needs
+  summarise_all(funs(sum(is.na(.))))
+```
+
+```{r}
+# We should discard variables deathtime, edregtime, edouttime and dod.
+icu %>% select(-deathtime, -edregtime, -edouttime, -dod)
+```
+```{r}
+# This prints out the unique values of each variables, due to its size I 
+# commented it out for easier reading in the future. 
+# ulst <- lapply(icu, unique)
+# ulst
+
+```
+```{r}
+icu %>% summarise_if(is.numeric, max,na.rm=TRUE)
+icu %>% slice_max(mean_blood_pressure,n = 5)
+icu %>% slice_max(systolic_blood_pressure,n = 5)
+```
+After looking at unique values of categorical variables, I decided to replace 
+"?" in language with NA. 
+After looking at the max values of numeric variables, mean_blood_pressure, 
+systolic_blood_pressure seems to have apparent entry errors because the some 
+max values are way too big. 12262 in systolic_blood_pressure and 
+140119/120130/6116/936 in mean_blood_pressure will be replaced by NA.
+```{r}
+# Replace apparent entry errors with NA 
+icu <- icu %>%
+  mutate(language = na_if(language, "?")) %>%
+  mutate(systolic_blood_pressure = na_if(systolic_blood_pressure, 12262)) %>%
+  mutate(mean_blood_pressure = replace(mean_blood_pressure,
+                                       mean_blood_pressure == 140119 | 
+                                       mean_blood_pressure == 120130 | 
+                                       mean_blood_pressure == 6116 | 
+                                       mean_blood_pressure == 936, NA)) %>%
+  print(width = Inf)
+```
+
+4. Impute missing values by `miceRanger` (request $m=3$ data sets). This step is computational intensive. Make sure to save the imputation results as a file. Hint: Setting `max.depth=10` in the `miceRanger` function may cut some computing time.
+```{r}
+# First we only keep variables we need, which are chart items, lab items,
+# ethnicity, age at admission, marital status, gender, thirty day mortality. 
+
+
+icu_mice <- icu %>% select(marital_status, ethnicity, gender, age_at_admission,
+                           mean_blood_pressure, systolic_blood_pressure, 
+                           temperature, respiratory_rate, heart_rate, chloride,
+                           bicarbonate, glucose, white_blood_cell_count,
+                           creatinine, calcium, magnesium, hematocrit, 
+                           bicarbonate, glucose, white_blood_cell_count, 
+                           creatinine, calcium, magnesium, hematocrit, 
+                           potassium, sodium, thirty_day_mort)
+if (file.exists("icu_imputated.rds")) {
+  icu_imputated <- read_rds("icu_imputated.rds")
+} else {
+  seqTime <- system.time(icu_imputated <- miceRanger(icu_mice, m = 3, 
+                                                     max.depth = 10,
+                                                     returnModels = FALSE,
+                                                     verbose = TRUE
+                                                ))
+}
+icu_imputated %>% write_rds("icu_imputated.rds")
+``` 
+
+5. Make imputation diagnostic plots and explain what they mean.
+```{r}
+plotDistributions(icu_imputated,vars='allNumeric')
+plotCorrelations(icu_imputated,vars='allNumeric')
+plotVarConvergence(icu_imputated,vars='allNumeric')
+plotModelError(icu_imputated,vars='allNumeric')
+plotVarImportance(icu_imputated)
+plotImputationVariance(icu_imputated,ncol=2,widths=c(5,3))
+```
+1. Distribution: in the graph, red line and black line match their patterns, which means imputed data and original data have similar distributions. 
+2. Correlation: the graph shows you a boxplot of the correlations between imputed values in every combination of datasets, at each iteration. 
+3. Convergence: if the missing data locations are correlated with higher or lower values, we need to run multiple iterations for the process to converge to the true theoretical mean (given the information that exists in the dataset). We can see the imputed data converged here. 
+4. Model Error: Random Forests give us a cheap way to determine model error without cross validation. Each model returns the OOB accuracy for classification, and r-squared for regression. We can see how these converged as the iterations progress.It looks like the variables were imputed with a reasonable degree of accuracy. That spike after the first iteration was due to the nature of how the missing values are filled in before the models are run.
+5. Importance: The top axis contains the variable that was used to impute the variable on the left axis.The variable importance metric used is returned by ranger when importance = 'impurity'. Due to large possible variances in the returned value, the data plotted here has been 0-1 scaled within each imputed variable. Use display = 'Absolute' to show unscaled variable importance.
+6: Variance: When plotting categorical data, the distribution of the number of unique imputed levels is compared to the theoretical distribution of unique levels, given they were drawn randomly. You can see that most of the imputed values only had 1 imputed value across our 8 datasets, which means that the imputation process was fairly ‘certain’ of that imputed class. According to the graph, most of our samples would have had 3 different samples drawn, if they were drawn randomly for each dataset sample.
+When plotting the variance of numeric features, the standard deviation of the imputed values is calculated for each sample. This is then compared to the total population standard deviation. Percentage of the samples with a SD below the population SD is shaded in the densities above, and the Quantile is shown in the title. The iris dataset tends to be full of correlation, so all of our imputations had a SD lower than the population SD, however this will not always be the case.
+
+6. Choose one of the imputed data sets to be used in Q2. This is **not** a good idea to use just one imputed data set or to average multiple imputed data sets. Explain in a couple of sentences what the correct Multiple Imputation strategy is. 
+
+The correct Multiple Imputation strategy aims to allow for the uncertainty about the missing data by creating several different plausible imputed data sets and appropriately combining results obtained from each of them. The first stage is to create multiple copies of the dataset, with the missing values replaced by imputed values.These are sampled from their predictive distribution based on the observed data—thus multiple imputation is based on a bayesian approach. 
+The second stage is to use standard statistical methods to fit the model of interest to each of the imputed datasets. Estimated associations in each of the imputed datasets will differ because of the variation introduced in the imputation of the missing values, and they are only useful when averaged together to give overall estimated associations. 
+
+```{r}
+icu_choice <- completeData(icu_imputated)[[1]]
+```
+## Q2. Predicting 30-day mortality
+
+Develop at least two analytic approaches for predicting the 30-day mortality of patients admitted to ICU using demographic information (gender, age, marital status, ethnicity), first lab measurements during ICU stay, and first vital measurements during ICU stay. For example, you can use (1) logistic regression (`glm()` function in base R or keras), (2) logistic regression with lasso penalty (glmnet or keras package), (3) random forest (randomForest package), or (4) neural network (keras package).
+
+1. Partition data into 80% training set and 20% test set. Stratify partitioning according the 30-day mortality status.
+
+2. Train the models using the training set.
+
+3. Compare model prediction performance on the test set.
+
